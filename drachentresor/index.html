@@ -14,7 +14,7 @@
 <title>Drachentresor am Stephansplatz</title>
 <script>
 /* Holt eine neuere Fassung, falls das Handy noch eine alte gespeichert hat */
-const VERSION=4;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
+const VERSION=5;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
@@ -42,7 +42,6 @@ details>div{padding:4px 18px 18px;display:grid;gap:16px}
 fieldset{border:0;border-top:2px solid var(--linie);margin:0;padding:12px 0 0;display:grid;gap:12px;min-width:0}
 legend{font-weight:800;color:var(--gold);padding-right:10px}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#vorschau{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#vorschau img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
 ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
 #raum{position:fixed;inset:0;background:var(--nacht)}
 #bild{display:block;width:100%;height:100%;touch-action:none}
@@ -75,19 +74,27 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <button id="rein" disabled>Ohne Brille spielen</button>
   <button id="zeigs" disabled>Vorführung: So löst man die Rätsel</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
+  <details id="duo"><summary>Zu zweit spielen mit einem zweiten Handy</summary><div>
+   <p>Ihr steht beide vor dem Dom, aber jeder sieht nur einen Teil. Nur zusammen und mit dem Zauberbuch schafft ihr es.</p>
+   <label for="code">Gemeinsamer Code (auf beiden Handys gleich)<input id="code" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="zum Beispiel MARONI" style="text-transform:uppercase"></label>
+   <label for="rolle">Wer bin ich?<select id="rolle"><option value="held">Der Held: trägt die Brille und berührt die Dinge</option><option value="spaeh">Der Späher: schaut am zweiten Handy</option></select></label>
+   <ol>
+    <li><b>Glocken:</b> Jeder sieht nur zwei der vier Zeichen. Der Held läutet.</li>
+    <li><b>Feuerschalen:</b> Nur der Späher sieht die Farbe des Sterns. Der Held zündet an.</li>
+    <li><b>Monster:</b> Nur der Held sieht es, nur der Späher kann es füttern. Danach verrät es dem Späher ein geheimes Zeichen, und der Held berührt es.</li>
+   </ol>
+   <p class="mut">Danach tauscht ihr und nehmt einen neuen Code. Leer lassen heißt: Einer spielt allein.</p>
+  </div></details>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
-  <details id="pers"><summary>Eure Helden und das Geschenk</summary><div>
-   <p class="mut">Alles hier bleibt nur auf diesem Gerät. Ihr steht dann als Figuren neben dem Lagerfeuer und feiert mit.</p>
-   <div id="helden" style="display:grid;gap:16px"></div>
+  <details id="pers"><summary>Namen, Geschenk und Familienrätsel</summary><div>
+   <p class="mut">Alles hier bleibt nur auf diesem Gerät.</p>
+   <label for="namen">Wie heißen die zwei?<input id="namen" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
    <label for="dname">Wie heißt der Drache?<input id="dname" type="text" maxlength="18" autocomplete="off" placeholder="Fridolin"></label>
    <h2>Was liegt in der Truhe?</h2>
    <label for="geschenk">Eigener Text (leer = Gutschein für die VR-Arena)<input id="geschenk" type="text" maxlength="110" autocomplete="off" placeholder="Schaut unter das Sofa!"></label>
    <h2>Familienrätsel</h2>
    <p>Ein viertes Rätsel, das nur die Älteren lösen können. Ohne Frage fällt es weg.</p>
    <div id="fragen" style="display:grid;gap:16px"></div>
-   <h2>Fotowand</h2>
-   <label for="fotos">Bis zu 6 Fotos<input id="fotos" type="file" accept="image/*" multiple></label>
-   <div id="vorschau"></div><button id="fotosweg" hidden>Fotos entfernen</button><p id="pinfo" role="status" class="mut"></p>
   </div></details>
   <ol>
     <li>Ein Handy steckt in der Brille. Ein zweites öffnet das Zauberbuch.</li>
@@ -95,7 +102,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
     <li>Berührt Dinge mit dem Blick: Schaut auf den goldenen Punkt, bis der Ring voll ist.</li>
     <li>Ihr habt drei Herzen und 10 Minuten.</li>
   </ol>
-  <p class="mut">Version 4. Falls etwas hakt: <a href="reserve/">alte Version in der Steinkammer</a>.</p>
+  <p class="mut">Version 5. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
 </section>
 <section id="raum" hidden aria-label="Der Stephansplatz bei Nacht">
   <canvas id="bild"></canvas>
@@ -108,6 +115,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
 <article id="buch" hidden><div>
   <h1>Das Zauberbuch</h1>
   <p>Ihr seht den Platz nicht. Fragt nach, lasst euch alles genau beschreiben und lest dann vor, was zu tun ist. Die Reihenfolge der Rätsel ist egal.</p>
+  <p>Spielen zwei gleichzeitig, sieht jeder nur einen Teil. Fragt also beide.</p>
   <h2>Die vier Glocken</h2>
   <p>Unter jeder Glocke leuchtet ein Zeichen. Sucht die Spalte, in der <b>alle vier</b> vorkommen. Läutet die Glocken in der Reihenfolge, in der ihre Zeichen in dieser Spalte <b>von oben nach unten</b> stehen.</p>
   <div class="spalten" id="spalten"></div>
@@ -117,10 +125,11 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <h2>Das Monster am Punschstand</h2>
   <p>Es isst nur, was es mag. Geht die Regeln der Reihe nach durch. <b>Die erste, die stimmt, gilt.</b></p>
   <ol id="regeln"></ol>
+  <p>Spielen zwei gleichzeitig, füttert der Späher. Dann verrät ihm das Monster ein geheimes Zeichen, das er dem Helden beschreibt.</p>
   <h2>Das Familienrätsel</h2>
   <p>Vielleicht steht auf dem Platz auch eine Steintafel mit einer Frage über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Lasst sie euch vorlesen und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=4"></script>
+<script type="module" src="spiel.js?v=5"></script>
 </body>
 </html>
