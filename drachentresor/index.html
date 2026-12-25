@@ -38,6 +38,16 @@ label{display:grid;gap:6px;font-weight:700}
 input{font:inherit;color:inherit;background:#110e1b;border:2px solid var(--linie);border-radius:8px;padding:12px 14px;min-height:54px;width:100%}
 .mut{color:var(--mut);font-size:17px}
 ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+#start a:not(.knopf){color:var(--ink)}
+details{border:2px solid var(--linie);border-radius:8px}
+summary{cursor:pointer;font-weight:700;padding:14px 18px}
+details>div{padding:4px 18px 18px;display:grid;gap:16px}
+#start h2{font-size:30px;margin-top:8px}
+fieldset{border:0;border-top:2px solid var(--linie);margin:0;padding:12px 0 0;display:grid;gap:10px;min-width:0}
+legend{font-weight:800;color:var(--glut);padding:0 10px 0 0}
+input[type=file]{padding:11px}
+#vorschau{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#vorschau img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
 </style>
 <section id="start">
   <h1>Der Drachen&shy;tresor</h1>
@@ -48,15 +58,40 @@ ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
   <button id="vr" hidden>Mit VR-Brille betreten</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <p class="mut" id="vrinfo"></p>
-  <p class="mut">Version 2</p>
   <label for="geschenk">Was liegt im Tresor?<input id="geschenk" type="text" maxlength="120" autocomplete="off" value="Ein gemeinsames Abenteuer"></label>
   <p class="mut">Tippt das heimlich ein. Es erscheint erst, wenn der Tresor aufgeht.</p>
+  <details id="pers"><summary>Persönlich machen</summary><div>
+   <p class="mut">Alles hier bleibt nur auf diesem Gerät und wird nirgends hochgeladen. Leere Felder sind in Ordnung.</p>
+   <label for="wer">Wer öffnet den Tresor?<input id="wer" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
+   <label for="dname">Wie heißt der Drache?<input id="dname" type="text" maxlength="18" autocomplete="off" placeholder="Fridolin"></label>
+   <h2>Familienschloss</h2>
+   <p>Im Raum steht dann ein viertes Rätsel. Fragt etwas, das nur die Älteren wissen.</p>
+   <fieldset><legend>Frage 1</legend>
+    <label for="f0q">Frage<input id="f0q" type="text" maxlength="110" autocomplete="off" placeholder="In welchem Jahr haben Oma und Opa geheiratet?"></label>
+    <label for="f0a">Richtige Antwort<input id="f0a" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f0b">Falsche Antwort<input id="f0b" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f0c">Noch eine falsche<input id="f0c" type="text" maxlength="34" autocomplete="off"></label></fieldset><fieldset><legend>Frage 2</legend>
+    <label for="f1q">Frage<input id="f1q" type="text" maxlength="110" autocomplete="off"></label>
+    <label for="f1a">Richtige Antwort<input id="f1a" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f1b">Falsche Antwort<input id="f1b" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f1c">Noch eine falsche<input id="f1c" type="text" maxlength="34" autocomplete="off"></label></fieldset><fieldset><legend>Frage 3</legend>
+    <label for="f2q">Frage<input id="f2q" type="text" maxlength="110" autocomplete="off"></label>
+    <label for="f2a">Richtige Antwort<input id="f2a" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f2b">Falsche Antwort<input id="f2b" type="text" maxlength="34" autocomplete="off"></label>
+    <label for="f2c">Noch eine falsche<input id="f2c" type="text" maxlength="34" autocomplete="off"></label></fieldset>
+   <h2>Fotos an den Wänden</h2>
+   <label for="fotos">Bis zu 6 Fotos auswählen<input id="fotos" type="file" accept="image/*" multiple></label>
+   <div id="vorschau"></div>
+   <button id="fotosweg" hidden>Fotos entfernen</button>
+   <p id="pinfo" role="status" class="mut"></p>
+  </div></details>
   <ol>
     <li>Ein Handy oder eine Brille zeigt den Raum. Ein zweites Gerät öffnet diese Seite und das Zauberbuch.</li>
     <li>Die im Raum beschreiben, was sie sehen. Die mit dem Buch sagen, was zu tun ist. Niemand schaut auf das andere Gerät.</li>
     <li>In der Brille berührt ihr Dinge mit dem Blick: Schaut auf den goldenen Punkt daneben, bis sich der Ring schließt.</li>
     <li>Ihr habt 10 Minuten. Beim dritten Fehler wacht der Drache auf, dann versucht ihr es noch einmal.</li>
   </ol>
+  <p class="mut">Version 3. Macht sie Probleme, nehmt die <a href="reserve/">Reserveversion ohne Familienteil</a>.</p>
 </section>
 <style>
 #raum{position:fixed;inset:0;background:var(--nacht)}
@@ -114,6 +149,8 @@ th,td{padding:12px 7px;text-align:left;border-bottom:2px solid var(--blatt)}
    <li>Sein Fell ist lila: Gebt ihm den <b>Käse</b>.</li>
    <li>Nichts davon stimmt: Gebt ihm den <b>Apfel</b>.</li>
   </ol>
+  <h2>Das Familienschloss</h2>
+  <p>Vielleicht steht im Raum auch eine Frage über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Lasst sie euch vorlesen und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
  </div>
 </article>
@@ -127,7 +164,7 @@ const HEBEL=[[1,0,0,1],[0,1,0,1],[0,1,1,0]]; // [Flamme][Kristall], 1 = oben
 const FELL=[['lila',0x9a6be0],['türkis',0x3fbfb0],['pink',0xf07aa8],['orange',0xf28a3c]];
 const FUTTER=['Fisch','Pilz','Knochen','Käse','Apfel'];
 const futterFuer=m=>m.augen===3&&m.horn===0?0:m.horn===1?1:m.horn>m.augen?2:m.fell===0?3:4;
-const Z=n=>Math.floor(Math.random()*n),mische=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=Z(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const Z=n=>Math.floor(Math.random()*n),mische=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Z(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function wuerfle(){
  const sp=SPALTEN[Z(4)],runen=mische(sp).slice(0,4),fl=Z(3),kr=mische([0,1,2,3]).slice(0,3),soll=kr.map(k=>HEBEL[fl][k]);
  const ist=soll.map(s=>1-s);if(Z(2))ist[Z(3)]^=1;
@@ -142,6 +179,16 @@ const geschenk=$('#geschenk');try{geschenk.value=localStorage.getItem('dt:gesche
 window.claude?.hot?.snapshot?.(()=>({g:geschenk.value}));window.claude?.hot?.ready?.(d=>{if(d?.g)geschenk.value=d.g});
 geschenk.addEventListener('input',()=>{try{localStorage.setItem('dt:geschenk',geschenk.value)}catch{}});
 let drin=false;
+const FF=['wer','dname',...[0,1,2].flatMap(i=>['q','a','b','c'].map(k=>'f'+i+k))];let fotos=[];
+const hol=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+{const d=hol('dt:familie',{});for(const k of FF){$('#'+k).value=d[k]||'';$('#'+k).addEventListener('input',()=>{const o={};for(const x of FF)o[x]=$('#'+x).value;try{localStorage.setItem('dt:familie',JSON.stringify(o))}catch{}})}fotos=hol('dt:fotos',[]);if(!Array.isArray(fotos))fotos=[]}
+const wert=k=>$('#'+k).value.trim(),drachenName=()=>wert('dname')||'Der Drache',fragen=()=>[0,1,2].map(i=>({q:wert(`f${i}q`),r:wert(`f${i}a`),x:[wert(`f${i}b`),wert(`f${i}c`)].filter(Boolean)})).filter(f=>f.q&&f.r&&f.x.length);
+function vorschau(){$('#vorschau').replaceChildren(...fotos.map((u,i)=>{const m=new Image();m.src=u;m.alt='Foto '+(i+1);return m}));$('#fotosweg').hidden=!fotos.length}vorschau();
+const sichere=()=>{try{localStorage.setItem('dt:fotos',JSON.stringify(fotos));return true}catch{return false}};
+$('#fotos').addEventListener('change',async e=>{const d=[...e.target.files].slice(0,6),neu=[];let schlecht=0;$('#pinfo').textContent='Fotos werden vorbereitet …';
+ for(const f of d){const u=URL.createObjectURL(f);try{const m=new Image();m.src=u;await m.decode();const k=Math.min(1,640/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(m.naturalWidth*k);c.height=Math.round(m.naturalHeight*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);neu.push(c.toDataURL('image/jpeg',.82))}catch{schlecht++}URL.revokeObjectURL(u)}
+ if(neu.length)fotos=neu;const ok=sichere();vorschau();e.target.value='';$('#pinfo').textContent=(neu.length?`${neu.length} ${neu.length===1?'Foto hängt':'Fotos hängen'} jetzt im Raum.`:'')+(schlecht?` ${schlecht} konnte ich nicht öffnen.`:'')+(ok?'':' Sie konnten nicht gespeichert werden und sind nach dem Schließen weg.')});
+$('#fotosweg').onclick=()=>{fotos=[];sichere();vorschau();$('#pinfo').textContent='Fotos entfernt.'};
 function ansicht(){const b=location.hash==='#buch';if(b&&drin)verlasse();$('#buch').hidden=!b;$('#start').hidden=b||drin;$('#raum').hidden=!drin||b;scrollTo(0,0)}
 addEventListener('hashchange',ansicht);
 
@@ -192,7 +239,7 @@ mesh(new T.TorusGeometry(1.25,.16,10,40),glanz(0x9a7a3c),0,0,.05,tor);
 const tuer=gruppe(0,0,.08,0,tor);zyl(1.16,1.16,.16,glanz(0x59607a),0,0,0,tuer,40).rotation.x=Math.PI/2;
 for(let i=0;i<12;i++){const a=i*Math.PI/6;kug(.06,glanz(0xd9b24c,.1),Math.cos(a)*1,Math.sin(a)*1,.09,tuer,8)}
 const rad=gruppe(0,0,.2,0,tuer);mesh(new T.TorusGeometry(.42,.05,8,28),glanz(0xe0b750,.12),0,0,0,rad);for(let i=0;i<3;i++){box(.84,.06,.06,glanz(0xe0b750,.12),0,0,0,rad).rotation.z=i*Math.PI/3}kug(.12,glanz(0xe0b750,.15),0,0,.04,rad);
-const lampen=[-.42,0,.42].map(x=>kug(.1,mat(0x40304a),x,3.2,-4.1,scene));
+const lampen=[-.6,-.2,.2,.6].map(x=>kug(.1,mat(0x40304a),x,3.2,-4.1,scene));
 const anz=bild(512,128),anzeige=tafel(1.5,.375,anz,0,3.55,-4.05);
 
 // Drache: Körper aus überlappenden Schuppenkugeln, eingerollt
@@ -227,6 +274,21 @@ const essen=FUTTER.map((n,i)=>{const g=gruppe((i-2)*.41,.86,.95,0,mw);zyl(.19,.1
  if(i===3){const k=zyl(.17,.17,.13,mat(0xffd04a),-.03,.07,0,s,3);k.scale.z=.8;k.rotation.y=.3;kug(.03,mat(0xd99a1e),0,.09,.08,s,8)}
  if(i===4){kug(.12,mat(0x7cc444),0,.11,0,s);zyl(.01,.01,.08,mat(0x5e4126),0,.26,0,s,5)}
  tafel(.46,.115,bild(256,64,(k,w)=>{k.font='800 46px "Alegreya Sans",sans-serif';k.fillStyle='#fff';k.textAlign='center';k.fillText(n,w/2,46)}),0,-.1,.26,g);box(.44,.42,.44,new T.MeshBasicMaterial({visible:false}),0,.15,0,g);aktiv(g,()=>fuettere(i));g.s=s;return g});
+// Familienschloss (links hinten), Fotos in den übrigen Ecken, Namensschild
+const eck=a=>gruppe(-Math.sin(a)*3.55,0,-Math.cos(a)*3.55,a);
+const fw=eck(Math.PI*.75);box(1.95,2.2,.16,mat(0x5e4126),0,1.6,-.1,fw);box(2.1,.12,.3,glanz(0x9a7a3c),0,2.72,-.08,fw);box(2.1,.12,.3,glanz(0x9a7a3c),0,.48,-.08,fw);
+const ft=bild(1024,512),frageTafel=tafel(1.8,.9,ft,0,2.17,.01,fw);
+const platten=[0,1,2].map(i=>{const g=gruppe(.09,1.5-i*.36,.03,0,fw);box(1.58,.3,.06,mat(0x241c38),0,0,0,g);g.tex=bild(1024,196);tafel(1.54,.29,g.tex,0,0,.035,g);aktiv(g,()=>antworte(i));return g});
+const rahmen=[[Math.PI*.25,-.44],[Math.PI*.25,.44],[-Math.PI*.25,-.44],[-Math.PI*.25,.44],[-Math.PI*.75,-.44],[-Math.PI*.75,.44]].map(([a,x])=>{const e=eck(a),g=gruppe(x,1.85,-.35,0,e);g.visible=false;return g});
+const ns=bild(512,128),namensschild=gruppe(-.98,.5,-1.62,.42);zyl(.025,.03,.5,mat(0x5e4126),0,-.3,-.03,namensschild,8);box(.72,.22,.04,mat(0x5e4126),0,0,0,namensschild);tafel(.68,.17,ns,0,0,.025,namensschild);
+function haengeFotos(){rahmen.forEach((g,i)=>{while(g.children.length)g.remove(g.children[0]);g.visible=!!fotos[i];if(!fotos[i])return;const m=new Image();m.onload=()=>{const k=.76/Math.max(m.width,m.height),w=m.width*k,h=m.height*k,t=new T.Texture(m);t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;box(w+.09,h+.09,.05,glanz(0xb98d3e,.05),0,0,-.03,g);mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}),0,0,.003,g)};m.src=fotos[i]})}
+const passt=(k,t,maxW,maxH,g,min=20,f='"Alegreya Sans",sans-serif')=>{let z;for(;;g-=3){k.font=`700 ${g}px ${f}`;z=umbruch(k,t,maxW);if(g<=min||z.length*g*1.18<=maxH&&z.every(x=>k.measureText(x).width<=maxW))return{z,g}}};
+const mitteText=(k,p,x,y)=>{k.textAlign='center';k.textBaseline='middle';p.z.forEach((t,i)=>k.fillText(t,x,y+(i-(p.z.length-1)/2)*p.g*1.18));k.textBaseline='alphabetic'};
+function zeigeFrage(farbe){const f=S.fragen[S.fi];fw.visible=!!S.fragen.length;if(!f)return;
+ ft.mal((k,w,h)=>{k.fillStyle='#15101f';k.fillRect(0,0,w,h);k.fillStyle='#ffc98a';k.font='800 40px "Alegreya Sans",sans-serif';k.textAlign='center';k.fillText(S.fragen.length>1?`Familienfrage ${S.fi+1} von ${S.fragen.length}`:'Familienfrage',w/2,62);k.fillStyle='#fff';mitteText(k,passt(k,f.q,w-80,h-120,76),w/2,h/2+34)});
+ platten.forEach((p,i)=>{p.visible=i<f.alle.length;if(p.visible)p.tex.mal((k,w,h)=>{k.fillStyle=farbe||'#2f2648';k.fillRect(0,0,w,h);k.fillStyle='#fff';mitteText(k,passt(k,f.alle[i],w-70,h-20,84),w/2,h/2)})})}
+function antworte(i){if(S.ende||!S.fragen.length||S.gel[3])return;const f=S.fragen[S.fi];if(f.alle[i]!==f.r)return fehler('Das stimmt leider nicht.');
+ if(S.fi+1<S.fragen.length){S.fi++;gut();zeigeFrage();sage('Richtig! Es gibt noch eine Frage.')}else{zeigeFrage('#1f6b45');geloest(3,'Die Familie weiß Bescheid. Ein Schloss ist offen!')}}
 // Schriftfeld für Ende
 const st=bild(1024,640),schild=tafel(2.1,1.31,st,0,1.75,-1.75,scene,{depthTest:false});schild.renderOrder=9;schild.visible=false;aktiv(schild,()=>{if(S.ende==='wach')neu()});
 const funken=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:900},(_,i)=>i%3===1?Math.random()*4:(Math.random()-.5)*6),3)),new T.PointsMaterial({color:0xffd45e,size:.05}));funken.visible=false;scene.add(funken);
@@ -236,10 +298,10 @@ let S,karton=null;const drinVR=()=>ren.xr.isPresenting||!!karton;
 const blick=()=>{const d=V(0,0,-1);cam.getWorldDirection(d);d.y=0;return d.lengthSq()<.01?V(0,0,-1):d.normalize()};
 const vorAugen=(o,weit,y)=>{const d=blick(),p=cam.getWorldPosition(V(0,0,0));o.position.set(p.x+d.x*weit,y,p.z+d.z*weit);o.rotation.set(0,Math.atan2(-d.x,-d.z),0)};
 const mt=bild(1024,200),meldung=tafel(1.5,.293,mt,0,2.3,-2,scene,{depthTest:false});meldung.renderOrder=8;meldung.visible=false;let meldBis=0;
-const sage=t=>{$('#sagt').textContent=t;if(!drinVR())return;mt.mal((k,w,h)=>{k.fillStyle='#1a1626e6';k.beginPath();k.roundRect(0,0,w,h,30);k.fill();k.fillStyle='#fff';k.textAlign='center';k.font='700 50px "Alegreya Sans",sans-serif';const z=umbruch(k,t,w-80);z.forEach((x,i)=>k.fillText(x,w/2,h/2+18+(i-(z.length-1)/2)*60))});vorAugen(meldung,2,2.25);meldung.visible=true;meldBis=performance.now()+4500};
+const sage=t=>{$('#sagt').textContent=t;if(!drinVR())return;mt.mal((k,w,h)=>{k.fillStyle='#1a1626e6';k.beginPath();k.roundRect(0,0,w,h,30);k.fill();k.fillStyle='#fff';k.textAlign='center';mitteText(k,passt(k,t,w-70,h-24,52),w/2,h/2)});vorAugen(meldung,2,2.25);meldung.visible=true;meldBis=performance.now()+4500};
 const leere=g=>{while(g.children.length)g.remove(g.children[0])};
 function neu(){
- S={...wuerfle(),i:0,gel:[0,0,0],fehler:0,bis:performance.now()+600000,ende:null,oeff:0,wach:0};
+ const fg=mische(fragen()).map(f=>({...f,alle:mische([f.r,...f.x])}));S={...wuerfle(),fragen:fg,fi:0,i:0,gel:fg.length?[0,0,0,0]:[0,0,0],fehler:0,bis:performance.now()+600000,ende:null,oeff:0,wach:0};
  S.runen.forEach((_,i)=>malRune(i,'#a98bff'));
  flMat.color.set(FLAMMEN[S.fl][1]);lichter.forEach(l=>l.color.set(FLAMMEN[S.fl][1]).lerp(new T.Color(0xffffff),.35));
  hebel.forEach((h,i)=>{leere(h.kr);const k=S.kr[i],m=glanz(KRIST[k][1],.45);const o=k===0?box(.2,.2,.2,m,0,0,0,h.kr):k===1?kug(.13,m,0,0,0,h.kr):k===2?keg(.16,.26,m,0,0,0,h.kr,4):mesh(new T.TorusGeometry(.11,.04,10,22),m,0,0,0,h.kr);if(k===0)o.rotation.set(.35,.6,0);h.arm.rotation.x=S.ist[i]?-.7:.7});
@@ -247,13 +309,14 @@ function neu(){
   for(let i=0;i<m.augen;i++){const x=(i-(m.augen-1)/2)*.27,y=.72+(m.augen===3&&i===1?.13:0);kug(.12,mat(0xffffff,{flatShading:false}),x,y,.4,mon,16);kug(.055,mat(0x14101c),x,y,.5,mon,10)}
   for(let i=0;i<m.horn;i++){const s=m.horn===1?0:i?1:-1;const o=keg(.08,.36,mat(0xf5e3b5),s*.24,1.19-Math.abs(s)*.05,0,mon,8);o.rotation.z=-s*.35}
   const maul=kug(.17,mat(0x3a1024),0,.38,.4,mon);maul.scale.set(1,.5,.35);for(const s of[-1,1]){keg(.03,.08,mat(0xffffff),s*.08,.42,.46,mon,5).rotation.x=Math.PI;kug(.13,f,s*.27,.06,.16,mon)}}
- essen.forEach(e=>e.s.visible=true);lampen.forEach(l=>l.material=mat(0x40304a));
- tuer.position.x=0;tuer.rotation.z=0;innen.visible=schild.visible=funken.visible=false;drachenaugen(false);sage('Schaut euch um. Links Runen, rechts Hebel, hinter euch ein Monster.')}
+ essen.forEach(e=>e.s.visible=true);lampen.forEach((l,i)=>{l.material=mat(0x40304a);l.visible=i<S.gel.length;l.position.x=(i-(S.gel.length-1)/2)*.4});zeigeFrage();namensschild.visible=!!wert('dname');ns.mal((k,w,h)=>{k.fillStyle='#ffe2a0';mitteText(k,passt(k,wert('dname')||' ',w-30,h-10,92,20,'Almendra,serif'),w/2,h/2+4)});
+ tuer.position.x=0;tuer.rotation.z=0;innen.visible=schild.visible=funken.visible=false;drachenaugen(false);sage(hallo())}
+function hallo(){return`${wert('wer')?wert('wer')+', schaut':'Schaut'} euch um: links Runen, rechts Hebel, hinter euch ein Monster${S.fragen.length?', links hinten eine Familienfrage':''}.`}
 function drachenaugen(an){augen.forEach(a=>a.visible=an);lider.forEach(l=>l.visible=!an)}
 function geloest(n,t){S.gel[n]=1;lampen[S.gel.reduce((a,b)=>a+b)-1].material=glanz(0x6bff9a,1);gut();sage(t);if(S.gel.every(Boolean)){S.ende='sieg';S.tE=performance.now();innen.visible=funken.visible=true;[392,523,659,784,1047].forEach((f,i)=>ton(f,.6,'triangle',.18,.5+i*.15));sage('Der Tresor geht auf! Schaut zur Tür.');ziel=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=-.04}}
-function fehler(t){S.fehler++;knurr();S.wach=performance.now()+1600;if(S.fehler>=3)aufwachen('Drei Fehler waren zu viel.');else sage(t+' Der Drache knurrt.')}
-function aufwachen(g){S.ende='wach';knurr();drachenaugen(true);sage('Der Drache ist wach!');schrift('Der Drache ist wach!',g+' Er niest euch Funken ins Gesicht und legt sich wieder hin.',karton?'Schaut auf den goldenen Punkt darunter':'Hier drücken für einen neuen Versuch')}
-function schrift(a,b,c){st.mal((k,w,h)=>{k.fillStyle='#1a1626f2';k.strokeStyle='#ff9d42';k.lineWidth=10;k.beginPath();k.roundRect(8,8,w-16,h-16,36);k.fill();k.stroke();k.textAlign='center';k.fillStyle='#ff9d42';k.font='700 78px Almendra,serif';k.fillText(a,w/2,120);k.fillStyle='#f3effa';let g=64,z;do{g-=4;k.font=`700 ${g}px "Alegreya Sans",sans-serif`;z=umbruch(k,b,w-130)}while((z.length*g*1.2>330||z.some(x=>k.measureText(x).width>w-120))&&g>24);const y0=340-(z.length-1)*g*.6;z.forEach((x,i)=>k.fillText(x,w/2,y0+i*g*1.2));k.font='700 38px "Alegreya Sans",sans-serif';k.fillStyle='#bdb3d6';k.fillText(c,w/2,h-58)});vorAugen(schild,1.9,1.72);schild.scale.setScalar(drinVR()?1:Math.min(1,1.9*1.86*Math.tan(cam.fov*Math.PI/360)*cam.aspect/2.1));schild.visible=true}
+function fehler(t){S.fehler++;knurr();S.wach=performance.now()+1600;if(S.fehler>=3)aufwachen('Drei Fehler waren zu viel.');else sage(`${t} ${drachenName()} knurrt.`)}
+function aufwachen(g){S.ende='wach';knurr();drachenaugen(true);sage(`${drachenName()} ist wach!`);schrift(`${drachenName()} ist wach!`,`${g} ${drachenName()} niest euch Funken ins Gesicht und schläft wieder ein.`,karton?'Schaut auf den goldenen Punkt darunter':'Hier drücken für einen neuen Versuch')}
+function schrift(a,b,c){st.mal((k,w,h)=>{k.fillStyle='#1a1626f2';k.strokeStyle='#ff9d42';k.lineWidth=10;k.beginPath();k.roundRect(8,8,w-16,h-16,36);k.fill();k.stroke();k.textAlign='center';k.fillStyle='#ff9d42';const tp=passt(k,a,w-90,95,78,30,'Almendra,serif');k.fillText(tp.z[0],w/2,120);k.fillStyle='#f3effa';let g=64,z;do{g-=4;k.font=`700 ${g}px "Alegreya Sans",sans-serif`;z=umbruch(k,b,w-130)}while((z.length*g*1.2>330||z.some(x=>k.measureText(x).width>w-120))&&g>24);const y0=340-(z.length-1)*g*.6;z.forEach((x,i)=>k.fillText(x,w/2,y0+i*g*1.2));k.font='700 38px "Alegreya Sans",sans-serif';k.fillStyle='#bdb3d6';k.fillText(c,w/2,h-58)});vorAugen(schild,1.9,1.72);schild.scale.setScalar(drinVR()?1:Math.min(1,1.9*1.86*Math.tan(cam.fov*Math.PI/360)*cam.aspect/2.1));schild.visible=true}
 function rune(i){if(S.ende||S.gel[0]||S.folge.indexOf(S.runen[i])<S.i)return;if(S.runen[i]===S.folge[S.i]){S.i++;malRune(i,'#6bff9a');ton(380+S.i*90,.3);if(S.i===4)geloest(0,'Die Runen erlöschen. Ein Schloss ist offen!')}else{S.i=0;S.runen.forEach((_,j)=>malRune(j,'#a98bff'));fehler('Das war die falsche Rune, beginnt von vorne.')}}
 function zieh(i){if(S.ende||S.gel[1])return;S.ist[i]^=1;ton(170+S.ist[i]*60,.12,'square',.07)}
 function gongt(){if(S.ende||S.gel[1])return;gong();S.ist.join()===S.soll.join()?geloest(1,'Die Hebel rasten ein. Ein Schloss ist offen!'):fehler('Die Hebel stehen noch falsch.')}
@@ -268,7 +331,7 @@ const strahl=e=>{const r=cv.getBoundingClientRect();m2.set((e.clientX-r.left)/r.
 cv.addEventListener('pointerdown',e=>{if(karton)return;zug={x:e.clientX,y:e.clientY,w:0};ziel=null;try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(!zug)return;const dx=e.clientX-zug.x,dy=e.clientY-zug.y;zug.w+=Math.hypot(dx,dy);zug.x=e.clientX;zug.y=e.clientY;yaw+=dx*.0045;pitch=Math.max(-1.1,Math.min(1.1,pitch+dy*.0045))});
 cv.addEventListener('pointerup',e=>{if(zug&&zug.w<9){cam.updateMatrixWorld();strahl(e);druecke()}zug=null});cv.addEventListener('pointercancel',()=>zug=null);
-const dreh=r=>{ziel=Math.round((ziel??yaw)/(Math.PI/2)+r)*Math.PI/2;pitch=-.04};
+const dreh=r=>{ziel=Math.round((ziel??yaw)/(Math.PI/4)+r)*Math.PI/4;pitch=-.04};
 $('#links').onclick=()=>dreh(1);$('#rechts').onclick=()=>dreh(-1);
 addEventListener('keydown',e=>{if(!drin)return;if(e.key==='ArrowLeft')dreh(1);if(e.key==='ArrowRight')dreh(-1)});
 // VR-Controller und Handgesten
@@ -291,15 +354,15 @@ function bild1(){
  const knurrt=performance.now()<S.wach;if(!S.ende)drachenaugen(knurrt);kopf.rotation.z=knurrt?Math.sin(t*40)*.03:0;
  hebel.forEach((h,i)=>{const a=S.ist[i]?-.7:.7;h.arm.rotation.x+=(a-h.arm.rotation.x)*.25;h.kr.rotation.y=t*.6});
  mon.scale.y=1+.03*Math.sin(t*(S.gel[2]?9:2.4));
- if(S.ende==='sieg'){const u=Math.min(1,(performance.now()-S.tE)/(drinVR()?5000:2800));rad.rotation.z=u*5;const v=Math.max(0,u-.35)/.65;tuer.position.x=v*v*2.1;tuer.rotation.z=-v*v*1.8;const p=funken.geometry.attributes.position;for(let i=1;i<p.array.length;i+=3){p.array[i]-=.012;if(p.array[i]<0)p.array[i]=4}p.needsUpdate=true;if(u===1&&!schild.visible){drachenaugen(true);schrift('Der Tresor ist offen!',geschenk.value.trim()||'Ein gemeinsames Abenteuer','Gut gemacht, ihr alle zusammen')}}
+ if(S.ende==='sieg'){const u=Math.min(1,(performance.now()-S.tE)/(drinVR()?5000:2800));rad.rotation.z=u*5;const v=Math.max(0,u-.35)/.65;tuer.position.x=v*v*2.1;tuer.rotation.z=-v*v*1.8;const p=funken.geometry.attributes.position;for(let i=1;i<p.array.length;i+=3){p.array[i]-=.012;if(p.array[i]<0)p.array[i]=4}p.needsUpdate=true;if(u===1&&!schild.visible){drachenaugen(true);schrift('Der Tresor ist offen!',geschenk.value.trim()||'Ein gemeinsames Abenteuer',wert('wer')?`Gut gemacht, ${wert('wer')}!`:'Gut gemacht, ihr alle zusammen')}}
  if(karton)doppelbild();else ren.render(scene,cam)}
-function betritt(){drin=true;yaw=0;ziel=null;pitch=-.04;document.fonts?.load?.('700 40px Almendra');neu();ansicht();groesse();ren.setAnimationLoop(bild1);ton(90,.8,'sine',.1)}
+function betritt(){drin=true;yaw=0;ziel=null;pitch=-.04;document.fonts?.load?.('700 40px Almendra');neu();haengeFotos();ansicht();groesse();ren.setAnimationLoop(bild1);ton(90,.8,'sine',.1)}
 verlasse=()=>{drin=false;kartonAus();ren.setAnimationLoop(null);ren.xr.getSession()?.end().catch(()=>{});ansichtRuhig()};
 const ansichtRuhig=()=>{$('#raum').hidden=true;$('#start').hidden=location.hash==='#buch'};
 $('#rein').disabled=false;$('#rein').onclick=()=>{if(location.hash)history.replaceState(null,'',' ');betritt()};$('#raus').onclick=()=>verlasse();
 const info=t=>$('#vrinfo').textContent=t,kein='Hier wurde keine VR-Brille gefunden. Der Raum funktioniert auch ohne: ziehen zum Umschauen, tippen zum Berühren.';
 (async()=>{try{if(!await navigator.xr?.isSessionSupported('immersive-vr'))return info(kein);$('#vr').hidden=false;info('VR-Brille erkannt. Zielt mit dem Strahl und drückt den Auslöser.')}catch{info(kein)}})();
-$('#vr').onclick=async()=>{try{const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','hand-tracking']});betritt();s.addEventListener('end',()=>{strahlen.forEach(x=>x.c.visible=false);if(drin)setTimeout(groesse,50)});await ren.xr.setSession(s);setTimeout(()=>sage('Links Runen, rechts Hebel, hinter euch ein Monster.'),900)}catch{info('Die Brille konnte nicht gestartet werden. Betretet den Raum ohne Brille oder öffnet die Seite direkt im Browser der Brille.')}};
+$('#vr').onclick=async()=>{try{const s=await navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','hand-tracking']});betritt();s.addEventListener('end',()=>{strahlen.forEach(x=>x.c.visible=false);if(drin)setTimeout(groesse,50)});await ren.xr.setSession(s);setTimeout(()=>sage(hallo()),900)}catch{info('Die Brille konnte nicht gestartet werden. Betretet den Raum ohne Brille oder öffnet die Seite direkt im Browser der Brille.')}};
 
 /* ===== Handybrille: geteiltes Bild, Kopfbewegung, Blickpunkte ===== */
 const stereo=new T.StereoCamera();stereo.aspect=1;
@@ -329,16 +392,16 @@ const winkel=()=>(screen.orientation?.angle??window.orientation??0)*G;
 const kopfQ=(z,a,b,g,o)=>z.setFromEuler(eu.set(b,a,-g,'YXZ')).multiply(q1).multiply(q0.setFromAxisAngle(zA,-o));
 const ring=new T.Mesh(new T.RingGeometry(.018,.027,32),new T.MeshBasicMaterial({color:0xffd45e,transparent:true,depthTest:false})),mitte=new T.Mesh(new T.CircleGeometry(.007,14),new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));ring.renderOrder=21;mitte.renderOrder=22;ring.raycast=mitte.raycast=()=>{};
 const visier=new T.Group();visier.add(ring,mitte);visier.visible=false;scene.add(visier);
-const orte=[...steine.map((s,i)=>[s,i%2?.53:-.53,0,.1]),...hebel.map(h=>[h,0,.96,.15]),[gg,.4,.13,.16],...essen.map(e=>[e,0,-.25,.3]),[schild,0,-.78,.02]];
+const orte=[...steine.map((s,i)=>[s,i%2?.53:-.53,0,.1]),...hebel.map(h=>[h,0,.96,.15]),[gg,.4,.13,.16],...essen.map(e=>[e,0,-.25,.3]),[schild,0,-.78,.02],...platten.map(p=>[p,-.87,0,.08])];
 const punkte=orte.map(([o,x,y,z])=>{const p=kug(.034,new T.MeshBasicMaterial({color:0xffc83d,depthTest:o!==schild}),x,y,z,o,12);p.raycast=()=>{};p.renderOrder=20;p.visible=false;p.ziel=o;return p});
 const pv=V(0,0,0),rv=V(0,0,0);
-const offen=p=>p.ziel===schild?schild.visible&&S.ende==='wach':!S.ende&&!karton.warten&&!(steine.includes(p.ziel)?S.gel[0]||S.folge.indexOf(S.runen[steine.indexOf(p.ziel)])<S.i:hebel.includes(p.ziel)||p.ziel===gg?S.gel[1]:S.gel[2]);
+const offen=p=>p.ziel===schild?schild.visible&&S.ende==='wach':!S.ende&&!karton.warten&&(platten.includes(p.ziel)?S.fragen.length>0&&p.ziel.visible&&!S.gel[3]:!(steine.includes(p.ziel)?S.gel[0]||S.folge.indexOf(S.runen[steine.indexOf(p.ziel)])<S.i:hebel.includes(p.ziel)||p.ziel===gg?S.gel[1]:S.gel[2]));
 function kopfbewegung(){
  const jetzt=performance.now();
  if(lage){cam.quaternion.copy(gyro===2?pose:tilt).multiply(q1).multiply(q0.setFromAxisAngle(zA,-winkel()));
   const d=V(0,0,-1).applyQuaternion(cam.quaternion),y=Math.atan2(-d.x,-d.z);if(karton.vorne===null||karton.mitte){karton.vorne=y;karton.mitte=false}cam.quaternion.premultiply(q0.setFromAxisAngle(yA,-karton.vorne))}
  cam.updateMatrixWorld();
- if(karton.warten){const r=Math.ceil((karton.warten-jetzt)/1000);if(r<=0){karton.warten=0;karton.mitte=true;S.bis=jetzt+600000;gong();sage('Links Runen, rechts Hebel, hinter euch ein Monster. Schaut auf die goldenen Punkte.')}else if(r!==karton.zahl){karton.zahl=r;ton(440,.08);sage(`Setzt die Brille auf und schaut geradeaus. Start in ${r}`)}}
+ if(karton.warten){const r=Math.ceil((karton.warten-jetzt)/1000);if(r<=0){karton.warten=0;karton.mitte=true;S.bis=jetzt+600000;gong();sage(hallo()+' Berührt mit den goldenen Punkten.')}else if(r!==karton.zahl){karton.zahl=r;ton(440,.08);sage(`Setzt die Brille auf und schaut geradeaus. Start in ${r}`)}}
  let best=null,bw=4*G;rv.set(0,0,-1).applyQuaternion(cam.quaternion);
  for(const p of punkte){p.visible=offen(p);if(!p.visible)continue;p.getWorldPosition(pv);const w=pv.sub(cam.position).angleTo(rv);if(w<bw){bw=w;best=p}}
  let weit=2.4;if(best){best.getWorldPosition(pv);weit=pv.distanceTo(cam.position)-.05}
@@ -374,7 +437,7 @@ $('#karton').onclick=async()=>{
  }finally{kn.disabled=false}};
 $('#kraus').onclick=()=>verlasse();
 
-window.tresor={gyro:()=>[gyro,fA,fB],karton:()=>karton,punkte,visier,kopfQ,q1,winkel,T,S:()=>S,steine,hebel,gg,essen,schild,schau:(y,p=-.04)=>{yaw=y;pitch=p;ziel=null},cam,ren};
+window.tresor={platten,rahmen,gyro:()=>[gyro,fA,fB],karton:()=>karton,punkte,visier,kopfQ,q1,winkel,T,S:()=>S,steine,hebel,gg,essen,schild,schau:(y,p=-.04)=>{yaw=y;pitch=p;ziel=null},cam,ren};
 }
 </script>
 </body>
