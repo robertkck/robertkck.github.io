@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
 /* Layout: Kamerabild füllt alles, Bedienung liegt am unteren Rand */
-:root{--nacht:#1a1626;--stein:#2b2540;--linie:#5a4f7c;--ink:#f3effa;--mut:#bdb3d6;--glut:#ff9d42;--disp:"Almendra","Palatino Linotype",serif;--body:"Alegreya Sans","Trebuchet MS",sans-serif;color-scheme:dark}
+:root{--nacht:#0f1845;--stein:#1a2660;--linie:#4a5cab;--ink:#f3effa;--mut:#bdb3d6;--glut:#ffd97a;--disp:"Almendra","Palatino Linotype",serif;--body:"Alegreya Sans","Trebuchet MS",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden}
 body{background:var(--nacht);color:var(--ink);font:500 20px/1.4 var(--body)}
@@ -26,7 +26,7 @@ h1{font-size:clamp(46px,14vw,68px)}
 .mut{color:var(--mut);font-size:18px}
 #unten{position:fixed;left:0;right:0;bottom:0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center;z-index:2;pointer-events:none}
 #unten button{pointer-events:auto}
-#sagt{background:#1a1626e0;border-radius:8px;padding:10px 16px;font-weight:700;max-width:440px}
+#sagt{background:#0f1845e0;border-radius:8px;padding:10px 16px;font-weight:700;max-width:440px}
 #gross{position:fixed;inset:0;z-index:4;background:#0d0b16f2;display:grid;place-content:center;gap:22px;padding:22px;overflow:auto}
 .gut{width:min(440px,88vw);border:4px solid var(--glut);border-radius:14px;background:var(--nacht);padding:28px 24px;display:grid;gap:14px;text-align:center}
 .gut h2{font-size:42px;color:var(--glut)}.gut b{font-size:27px;line-height:1.2}
@@ -39,14 +39,15 @@ h1{font-size:clamp(46px,14vw,68px)}
 <div id="unten"><p id="sagt" role="status" hidden></p><button id="lesen" class="los" hidden>Gutschein groß anzeigen</button></div>
 <section id="start"><div>
  <h1>Die Drachen&shy;karte</h1>
- <p>Auf eurer Karte schläft ein Drache. Er bewacht eine Truhe, und die gehört euch.</p>
+ <p>Frohe Weihnachten! Auf eurer Karte schläft ein Drache. Er bewacht eine Truhe, und die gehört euch.</p>
  <p>Legt die Karte flach auf den Tisch und haltet das Handy schräg darüber.</p>
  <button class="los" id="kam" disabled>Drache wird geweckt …</button>
  <p class="mut" id="info" role="status">Das Kamerabild bleibt auf diesem Handy.</p>
  <button id="ohne" disabled>Ohne Kamera ansehen</button>
 </div></section>
 <section id="gross" hidden role="dialog" aria-modal="true" aria-label="Gutschein">
- <div class="gut"><h2>Gutschein</h2><b>Ein VR-Abenteuer zu dritt</b><p>Wir gehen gemeinsam in die Free-Roam-VR bei RiddleSmith in Wien.</p><p>Das Spiel sucht ihr aus. Den Termin machen wir gemeinsam aus.</p><p class="mut">Persönlich versprochen von eurem Onkel Robert</p></div>
+ <img src="../gutschein.jpg" alt="Gutschein für ein VR-Abenteuer zu dritt, Free-Roam-VR bei RiddleSmith in Wien. Das Spiel sucht ihr aus, den Termin wir gemeinsam. Versprochen von Onkel Robert." style="width:min(1000px,94vw);max-height:78vh;object-fit:contain;border-radius:12px;display:block">
+ <p style="text-align:center;font-size:18px">Dreht das Handy quer, dann ist er größer.</p>
  <button id="zu">Zurück zum Drachen</button>
 </section>
 <script type="module">
@@ -77,10 +78,9 @@ const im=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),mat(0xffffff,{roughn
 for(let i=0;i<N;i++){const t=i/(N-1),p=weg(t),r=dick(t);p.y=r*.92+(t>.8?(t-.8)*1.1:0);im.setMatrixAt(i,mm.compose(p,q.setFromEuler(new T.Euler(i,i*2,0)),V(r,r,r)));im.setColorAt(i,c1.clone().lerp(c2,.5+.5*Math.sin(i*.9)));if(i%4===0&&t>.1&&t<.93)keg(r*.28+.02,r*.6+.05,mat(0xf0c069),p.x,p.y+r*1.05,p.z,dr,5)}dr.add(im);
 const kp=weg(1),kopf=gruppe(kp.x+.1,.42,kp.z+.12,.35,dr);{const h=mat(0xc8494a,{roughness:.55});kug(.26,h,0,0,0,kopf).scale.set(1,.85,1);kug(.19,h,0,-.05,.3,kopf).scale.set(.95,.68,1.35);for(const s of[-1,1]){keg(.06,.42,mat(0xf5e3b5),s*.15,.25,-.16,kopf,7).rotation.set(-.8,0,-s*.25);kug(.035,mat(0x3c1020),s*.07,.03,.52,kopf,8)}}
 const lider=[-1,1].map(s=>{const l=kug(.075,mat(0x8e2c4a),s*.15,.09,.17,kopf,12);l.scale.set(1,.55,1);return l}),augen=[-1,1].map(s=>{const g=gruppe(s*.15,.1,.17,s*.45,kopf);kug(.078,new T.MeshBasicMaterial({color:0xffd23a}),0,0,0,g);box(.018,.1,.02,new T.MeshBasicMaterial({color:0x180810}),0,0,.075,g);g.visible=false;return g});
+{const m=gruppe(0,.2,-.05,0,kopf);m.rotation.set(-.25,0,-.2);const w=mat(0xf4f7ff);mesh(new T.TorusGeometry(.18,.065,8,18),w,0,0,0,m).rotation.x=Math.PI/2;keg(.19,.46,mat(0xe02f3d),.02,.23,0,m,16).rotation.z=-.22;kug(.08,w,.09,.46,0,m)}
 // Gutschein
-const cv=document.createElement('canvas');cv.width=1024;cv.height=640;const gt=new T.CanvasTexture(cv);gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=8;
-function male(){const k=cv.getContext('2d'),w=1024;k.clearRect(0,0,w,640);k.fillStyle='#1a1626';k.strokeStyle='#ff9d42';k.lineWidth=14;k.beginPath();k.roundRect(10,10,w-20,620,40);k.fill();k.stroke();k.textAlign='center';const z=(t,y,f,c)=>{k.font=f;k.fillStyle=c;k.fillText(t,w/2,y)};z('Gutschein',140,'700 120px Almendra,serif','#ff9d42');z('Ein VR-Abenteuer zu dritt',255,'800 74px "Alegreya Sans",sans-serif','#fff');z('Free-Roam-VR bei RiddleSmith in Wien',350,'700 46px "Alegreya Sans",sans-serif','#f3effa');z('Termin machen wir gemeinsam aus',430,'500 48px "Alegreya Sans",sans-serif','#f3effa');z('Versprochen von eurem Onkel Robert',555,'500 44px "Alegreya Sans",sans-serif','#bdb3d6');gt.needsUpdate=true}
-male();Promise.all(['700 40px Almendra','800 40px "Alegreya Sans"','500 40px "Alegreya Sans"','700 40px "Alegreya Sans"'].map(f=>document.fonts.load(f))).then(male).catch(()=>{});
+const gt=new T.TextureLoader().load('../gutschein.jpg');gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=8;
 const schein=new T.Mesh(new T.PlaneGeometry(1.5,.94),new T.MeshBasicMaterial({map:gt,transparent:true,depthTest:false}));schein.renderOrder=9;schein.visible=false;scene.add(schein);
 const fn=120,fu=new T.Points(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(Array.from({length:fn*3},(_,i)=>i%3===1?Math.random()*2.6:(Math.random()-.5)*2.4),3)),new T.PointsMaterial({color:0xffd45e,size:.035}));fu.visible=false;fu.frustumCulled=false;S.add(fu);
 
