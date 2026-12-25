@@ -48,6 +48,7 @@ ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
   <button id="vr" hidden>Mit VR-Brille betreten</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <p class="mut" id="vrinfo"></p>
+  <p class="mut">Version 2</p>
   <label for="geschenk">Was liegt im Tresor?<input id="geschenk" type="text" maxlength="120" autocomplete="off" value="Ein gemeinsames Abenteuer"></label>
   <p class="mut">Tippt das heimlich ein. Es erscheint erst, wenn der Tresor aufgeht.</p>
   <ol>
@@ -312,7 +313,18 @@ function doppelbild(){
  ren.setScissor(m,0,m-rein,h);ren.setViewport(m-rein,0,m,h);ren.render(scene,stereo.cameraR);
  ren.setScissorTest(false);ren.setViewport(0,0,w,h);ren.autoClear=true}
 const eu=new T.Euler(),q0=new T.Quaternion(),q1=new T.Quaternion(-Math.SQRT1_2,0,0,Math.SQRT1_2),zA=V(0,0,1),yA=V(0,1,0),G=Math.PI/180;let lage=null;
-const lies=e=>{if(e.beta!=null)lage=e};
+const lies=e=>{if(e.beta!=null){lage=e;tilt.setFromEuler(eu.set(e.beta*G,(e.alpha||0)*G,-(e.gamma||0)*G,'YXZ'));oben.set(0,1,0).applyQuaternion(tInv.copy(tilt).invert())}};
+// Links/rechts kommt vom Gyroskop, oben/unten und Neigung hält die Schwerkraft gerade. So stört ein eingefrorener Kompasswert nicht.
+const tilt=new T.Quaternion(),tInv=new T.Quaternion(),oben=V(0,1,0),obenAlt=V(0,1,0),pose=new T.Quaternion(),dq=new T.Quaternion(),wA=V(0,0,0),wB=V(0,0,0),hv=V(0,0,0);let gyro=0,tAlt=0,fA=0,fB=0;
+const dreht=e=>{const w=e.rotationRate,t=e.timeStamp||performance.now();if(!w||w.alpha==null||!lage)return;
+ if(!gyro){pose.copy(tilt);obenAlt.copy(oben);tAlt=t;gyro=1;return}
+ const dt=Math.min(.25,Math.max(0,(t-tAlt)/1000));tAlt=t;if(!dt)return;
+ // Achsen im Gerät: x rechts, y oben, z aus dem Bildschirm; im Modell (x, z, -y). Zwei übliche Belegungen, die passende wird erkannt.
+ wA.set(w.alpha,w.gamma,-w.beta).multiplyScalar(G);wB.set(w.beta,w.alpha,-w.gamma).multiplyScalar(G);
+ const d=hv.copy(oben).sub(obenAlt);if(wA.lengthSq()>.01){const irr=o=>{const c=V(0,0,0).crossVectors(oben,o).multiplyScalar(dt);return c.sub(d).length()};fA=fA*.995+irr(wA);fB=fB*.995+irr(wB)}obenAlt.copy(oben);
+ const o=fB<fA*.6?wB:wA,n=o.length();if(n>1e-5)pose.multiply(dq.setFromAxisAngle(hv.copy(o).divideScalar(n),n*dt));
+ hv.copy(oben).applyQuaternion(pose);dq.setFromUnitVectors(hv,yA);pose.premultiply(q0.identity().slerp(dq,Math.min(1,dt*(hv.y<.9?20:3)))).normalize();gyro=2};
+const start2=()=>{lage=null;gyro=0;fA=fB=0;addEventListener('deviceorientation',lies);addEventListener('devicemotion',dreht)},stopp2=()=>{removeEventListener('deviceorientation',lies);removeEventListener('devicemotion',dreht)};
 const winkel=()=>(screen.orientation?.angle??window.orientation??0)*G;
 const kopfQ=(z,a,b,g,o)=>z.setFromEuler(eu.set(b,a,-g,'YXZ')).multiply(q1).multiply(q0.setFromAxisAngle(zA,-o));
 const ring=new T.Mesh(new T.RingGeometry(.018,.027,32),new T.MeshBasicMaterial({color:0xffd45e,transparent:true,depthTest:false})),mitte=new T.Mesh(new T.CircleGeometry(.007,14),new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false}));ring.renderOrder=21;mitte.renderOrder=22;ring.raycast=mitte.raycast=()=>{};
@@ -323,10 +335,10 @@ const pv=V(0,0,0),rv=V(0,0,0);
 const offen=p=>p.ziel===schild?schild.visible&&S.ende==='wach':!S.ende&&!karton.warten&&!(steine.includes(p.ziel)?S.gel[0]||S.folge.indexOf(S.runen[steine.indexOf(p.ziel)])<S.i:hebel.includes(p.ziel)||p.ziel===gg?S.gel[1]:S.gel[2]);
 function kopfbewegung(){
  const jetzt=performance.now();
- if(lage){kopfQ(cam.quaternion,lage.alpha*G,lage.beta*G,lage.gamma*G,winkel());
-  const d=V(0,0,-1).applyQuaternion(cam.quaternion),y=Math.atan2(-d.x,-d.z);if(karton.warten)karton.vorne=y;cam.quaternion.premultiply(q0.setFromAxisAngle(yA,-karton.vorne))}
+ if(lage){cam.quaternion.copy(gyro===2?pose:tilt).multiply(q1).multiply(q0.setFromAxisAngle(zA,-winkel()));
+  const d=V(0,0,-1).applyQuaternion(cam.quaternion),y=Math.atan2(-d.x,-d.z);if(karton.vorne===null||karton.mitte){karton.vorne=y;karton.mitte=false}cam.quaternion.premultiply(q0.setFromAxisAngle(yA,-karton.vorne))}
  cam.updateMatrixWorld();
- if(karton.warten){const r=Math.ceil((karton.warten-jetzt)/1000);if(r<=0){karton.warten=0;S.bis=jetzt+600000;gong();sage('Links Runen, rechts Hebel, hinter euch ein Monster. Schaut auf die goldenen Punkte.')}else if(r!==karton.zahl){karton.zahl=r;ton(440,.08);sage(`Setzt die Brille auf und schaut geradeaus. Start in ${r}`)}}
+ if(karton.warten){const r=Math.ceil((karton.warten-jetzt)/1000);if(r<=0){karton.warten=0;karton.mitte=true;S.bis=jetzt+600000;gong();sage('Links Runen, rechts Hebel, hinter euch ein Monster. Schaut auf die goldenen Punkte.')}else if(r!==karton.zahl){karton.zahl=r;ton(440,.08);sage(`Setzt die Brille auf und schaut geradeaus. Start in ${r}`)}}
  let best=null,bw=4*G;rv.set(0,0,-1).applyQuaternion(cam.quaternion);
  for(const p of punkte){p.visible=offen(p);if(!p.visible)continue;p.getWorldPosition(pv);const w=pv.sub(cam.position).angleTo(rv);if(w<bw){bw=w;best=p}}
  let weit=2.4;if(best){best.getWorldPosition(pv);weit=pv.distanceTo(cam.position)-.05}
@@ -337,7 +349,7 @@ function kopfbewegung(){
  for(const p of punkte)p.scale.setScalar(p===best?1.5:1);
  if(u>=1){karton.fertig=true;const o=best.ziel;o.userData.act();karton.blick=best;ton(700,.08)}}
 let wach=null;
-function kartonAus(){if(!karton)return;karton=null;removeEventListener('deviceorientation',lies);visier.visible=meldung.visible=false;punkte.forEach(p=>p.visible=false);ren.setScissorTest(false);ren.setPixelRatio(Math.min(devicePixelRatio,2));for(const i of['#oben','#hud','#sagt'])$(i).hidden=false;$('#kraus').hidden=$('#quer').hidden=true;wach?.release?.().catch(()=>{});wach=null;vollAus()}
+function kartonAus(){if(!karton)return;karton=null;stopp2();visier.visible=meldung.visible=false;punkte.forEach(p=>p.visible=false);ren.setScissorTest(false);ren.setPixelRatio(Math.min(devicePixelRatio,2));for(const i of['#oben','#hud','#sagt'])$(i).hidden=false;$('#kraus').hidden=$('#quer').hidden=true;wach?.release?.().catch(()=>{});wach=null;vollAus()}
 const kinfo=t=>$('#kinfo').textContent=t;let rechte=null;
 window.claude?.use?.('permissions').then(p=>rechte=p).catch(()=>{});
 $('#karton').disabled=false;$('#karton').textContent='Mit Handybrille starten';
@@ -352,17 +364,17 @@ $('#karton').onclick=async()=>{
   const DO=window.DeviceOrientationEvent,DM=window.DeviceMotionEvent;let st=null;try{st=await rechte?.state?.('motion')}catch{}
   if(rechte&&st!=='granted'){kinfo('Erlaubt die Bewegungssensoren. Wenn die Seite danach neu lädt, tippt noch einmal auf Starten.');try{await rechte.request(['motion'])}catch{}}
   for(const D of[DO,DM])if(D?.requestPermission){try{await D.requestPermission()}catch{}}
-  lage=null;addEventListener('deviceorientation',lies);
+  start2();
   for(let i=0;i<15&&!lage;i++)await new Promise(r=>setTimeout(r,100));
-  if(!lage){removeEventListener('deviceorientation',lies);kinfo('Die Bewegungssensoren sind hier nicht erreichbar. Schließt die Seite ganz, öffnet sie neu und erlaubt die Bewegungssensoren.');vollAus();return}
+  if(!lage){stopp2();kinfo('Die Bewegungssensoren sind hier nicht erreichbar. Schließt die Seite ganz, öffnet sie neu und erlaubt die Bewegungssensoren.');vollAus();return}
   if(location.hash)history.replaceState(null,'',' ');
-  karton={vorne:0,warten:performance.now()+10500};ren.setPixelRatio(Math.min(devicePixelRatio,1.75));betritt();
+  karton={vorne:null,warten:performance.now()+10500};ren.setPixelRatio(Math.min(devicePixelRatio,1.75));betritt();
   for(const i of['#oben','#hud','#sagt'])$(i).hidden=true;$('#kraus').hidden=false;
   try{wach=await navigator.wakeLock?.request('screen')}catch{}groesse()
  }finally{kn.disabled=false}};
 $('#kraus').onclick=()=>verlasse();
 
-window.tresor={karton:()=>karton,punkte,visier,kopfQ,q1,winkel,T,S:()=>S,steine,hebel,gg,essen,schild,schau:(y,p=-.04)=>{yaw=y;pitch=p;ziel=null},cam,ren};
+window.tresor={gyro:()=>[gyro,fA,fB],karton:()=>karton,punkte,visier,kopfQ,q1,winkel,T,S:()=>S,steine,hebel,gg,essen,schild,schau:(y,p=-.04)=>{yaw=y;pitch=p;ziel=null},cam,ren};
 }
 </script>
 </body>
