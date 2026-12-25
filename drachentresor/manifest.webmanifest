@@ -1,0 +1,1 @@
+{"name": "Der Drachentresor", "short_name": "Drachentresor", "lang": "de", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#0d0b16", "theme_color": "#0d0b16", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
