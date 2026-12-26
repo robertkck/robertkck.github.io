@@ -14,7 +14,7 @@
 <title>Drachentresor am Stephansplatz</title>
 <script>
 /* Holt eine neuere Fassung, falls das Handy noch eine alte gespeichert hat */
-const VERSION=8;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
+const VERSION=9;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
@@ -30,7 +30,7 @@ button.los{background:var(--rot);border-color:var(--rot);font-size:21px}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 label{display:grid;gap:6px;font-weight:700}
-input,select{font:inherit;color:inherit;background:#0a1033;border:2px solid var(--linie);border-radius:8px;padding:11px 12px;min-height:52px;width:100%}
+input,select,textarea{font:inherit;color:inherit;background:#0a1033;border:2px solid var(--linie);border-radius:8px;padding:11px 12px;min-height:52px;width:100%}
 input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--rot)}
 .hak{display:flex;align-items:center;gap:10px;font-weight:500}
 .mut{color:var(--mut);font-size:17px}
@@ -75,15 +75,24 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <button id="zeigs" disabled>Vorführung: So löst man die Rätsel</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
-  <label class="hak" for="musik"><input id="musik" type="checkbox" checked>Leise Musik und Geräusche</label>
-  <details id="pers"><summary>Namen, Geschenk und Familienrätsel</summary><div>
+  <label class="hak" for="musik"><input id="musik" type="checkbox" checked>Musik und Hintergrundgeräusche</label>
+  <label class="hak" for="vorlesen"><input id="vorlesen" type="checkbox" checked>Der Stammbaum spricht laut</label>
+  <button id="tonprobe">Ton testen</button>
+  <p id="toninfo" role="status" class="mut">Tippt hier vor dem Start einmal und stellt die Lautstärke ein.</p>
+  <label for="sicht">Sichtfeld in der Brille<select id="sicht"><option value="0">sehr klein</option><option value="1">klein</option><option value="2">eher klein</option><option value="3">mittel</option><option value="4">groß</option><option value="5">sehr groß</option></select></label>
+  <details id="pers"><summary>Namen, Geschenk und Fragen vom Stammbaum</summary><div>
    <p class="mut">Alles hier bleibt nur auf diesem Gerät.</p>
    <label for="namen">Wie heißen die zwei?<input id="namen" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
    <label for="dname">Wie heißt der Drache?<input id="dname" type="text" maxlength="18" autocomplete="off" placeholder="Fridolin"></label>
    <h2>Was liegt in der Truhe?</h2>
    <label for="geschenk">Eigener Text (leer = Gutschein für die VR-Arena)<input id="geschenk" type="text" maxlength="110" autocomplete="off" placeholder="Schaut unter das Sofa!"></label>
-   <h2>Familienrätsel</h2>
-   <p>Ein viertes Rätsel, das nur die Älteren lösen können. Ohne Frage fällt es weg.</p>
+   <h2>Fragen vom Stammbaum</h2>
+   <p>Der Christbaum wacht auf und fragt, was nur eure Familie weiß. Ohne Fragen schläft er weiter.</p>
+   <label for="code">Code einfügen<textarea id="code" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DT1.…"></textarea></label>
+   <button id="codeknopf">Fragen übernehmen</button>
+   <p id="codeinfo" role="status" class="mut"></p>
+   <label for="anz">Wie viele Fragen pro Spiel?<select id="anz"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+   <label for="stimme">Stimme<select id="stimme"></select></label>
    <div id="fragen" style="display:grid;gap:16px"></div>
   </div></details>
   <ol>
@@ -91,9 +100,9 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
     <li>Beschreibt genau, was ihr seht. Die anderen sagen, was zu tun ist.</li>
     <li>Berührt Dinge mit dem Blick: Schaut auf den goldenen Punkt, bis der Ring voll ist.</li>
     <li>Ihr habt drei Herzen und 10 Minuten. Wacht der Drache auf, bekommt ihr neue Herzen und behaltet eure Siegel.</li>
-    <li>Hat sich das Bild verdreht? Schaut auf eure Füße, dort könnt ihr es neu ausrichten.</li>
+    <li>Schaut auf eure Füße: Dort könnt ihr das Bild neu ausrichten und die Anzeige enger oder weiter stellen.</li>
   </ol>
-  <p class="mut">Version 8. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
+  <p class="mut">Version 9. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
 </section>
 <section id="raum" hidden aria-label="Der Stephansplatz bei Nacht">
   <canvas id="bild"></canvas>
@@ -116,9 +125,9 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <p>Es isst nur, was es mag. Geht die Regeln der Reihe nach durch. <b>Die erste, die stimmt, gilt.</b></p>
   <ol id="regeln"></ol>
   <h2>Das Familienrätsel</h2>
-  <p>Vielleicht steht auf dem Platz auch eine Steintafel mit einer Frage über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Lasst sie euch vorlesen und fragt die, die es wissen müssten.</p>
+  <p>Vielleicht wacht auf dem Platz noch jemand auf und stellt Fragen über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Hört gut zu und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=8"></script>
+<script type="module" src="spiel.js?v=9"></script>
 </body>
 </html>
