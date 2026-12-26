@@ -14,7 +14,7 @@
 <title>Drachentresor am Stephansplatz</title>
 <script>
 /* Holt eine neuere Fassung, falls das Handy noch eine alte gespeichert hat */
-const VERSION=9;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
+const VERSION=10;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
@@ -69,6 +69,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
 <section id="start">
   <h1>Drachentresor am Stephans&shy;platz</h1>
   <p>Es ist Weihnachten in Wien, und vor dem Dom schläft ein Drache auf eurem Geschenk. Wer die Brille trägt, sieht die Rätsel. Die Lösungen stehen im Zauberbuch, und das haben nur die anderen.</p>
+  <div id="weiterinfo" hidden><p id="weitertext" role="status"></p><button id="neuanfang">Lieber neu beginnen</button></div>
   <button class="los" id="karton" disabled>Der Platz wird aufgebaut …</button>
   <p id="kinfo" role="status" class="mut">Bildschirmsperre auf „Nie“, Drehsperre aus, Helligkeit ganz hoch, Handy quer. Nach dem Start habt ihr 10 Sekunden zum Einlegen.</p>
   <button id="rein" disabled>Ohne Brille spielen</button>
@@ -76,10 +77,9 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
   <label class="hak" for="musik"><input id="musik" type="checkbox" checked>Musik und Hintergrundgeräusche</label>
-  <label class="hak" for="vorlesen"><input id="vorlesen" type="checkbox" checked>Der Stammbaum spricht laut</label>
   <button id="tonprobe">Ton testen</button>
   <p id="toninfo" role="status" class="mut">Tippt hier vor dem Start einmal und stellt die Lautstärke ein.</p>
-  <label for="sicht">Sichtfeld in der Brille<select id="sicht"><option value="0">sehr klein</option><option value="1">klein</option><option value="2">eher klein</option><option value="3">mittel</option><option value="4">groß</option><option value="5">sehr groß</option></select></label>
+  <label for="sicht">Anzeige in der Brille<select id="sicht"><option value="0">eng</option><option value="1">etwas enger</option><option value="2" selected>normal</option><option value="3">etwas weiter</option><option value="4">weit</option></select></label>
   <details id="pers"><summary>Namen, Geschenk und Fragen vom Stammbaum</summary><div>
    <p class="mut">Alles hier bleibt nur auf diesem Gerät.</p>
    <label for="namen">Wie heißen die zwei?<input id="namen" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
@@ -92,7 +92,6 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
    <button id="codeknopf">Fragen übernehmen</button>
    <p id="codeinfo" role="status" class="mut"></p>
    <label for="anz">Wie viele Fragen pro Spiel?<select id="anz"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-   <label for="stimme">Stimme<select id="stimme"></select></label>
    <div id="fragen" style="display:grid;gap:16px"></div>
   </div></details>
   <ol>
@@ -102,7 +101,8 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
     <li>Ihr habt drei Herzen und 10 Minuten. Wacht der Drache auf, bekommt ihr neue Herzen und behaltet eure Siegel.</li>
     <li>Schaut auf eure Füße: Dort könnt ihr das Bild neu ausrichten und die Anzeige enger oder weiter stellen.</li>
   </ol>
-  <p class="mut">Version 9. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
+  <p class="mut">Version 10. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
+  <p class="mut" id="fehlerinfo"></p>
 </section>
 <section id="raum" hidden aria-label="Der Stephansplatz bei Nacht">
   <canvas id="bild"></canvas>
@@ -128,6 +128,6 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <p>Vielleicht wacht auf dem Platz noch jemand auf und stellt Fragen über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Hört gut zu und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=9"></script>
+<script type="module" src="spiel.js?v=10"></script>
 </body>
 </html>
