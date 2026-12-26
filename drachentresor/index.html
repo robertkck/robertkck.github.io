@@ -14,7 +14,7 @@
 <title>Drachentresor am Stephansplatz</title>
 <script>
 /* Holt eine neuere Fassung, falls das Handy noch eine alte gespeichert hat */
-const VERSION=6;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
+const VERSION=7;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
@@ -75,6 +75,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <button id="zeigs" disabled>Vorführung: So löst man die Rätsel</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
+  <label class="hak" for="musik"><input id="musik" type="checkbox" checked>Leise Musik und Geräusche</label>
   <details id="pers"><summary>Namen, Geschenk und Familienrätsel</summary><div>
    <p class="mut">Alles hier bleibt nur auf diesem Gerät.</p>
    <label for="namen">Wie heißen die zwei?<input id="namen" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
@@ -89,9 +90,10 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
     <li>Ein Handy steckt in der Brille. Ein zweites öffnet das Zauberbuch.</li>
     <li>Beschreibt genau, was ihr seht. Die anderen sagen, was zu tun ist.</li>
     <li>Berührt Dinge mit dem Blick: Schaut auf den goldenen Punkt, bis der Ring voll ist.</li>
-    <li>Ihr habt drei Herzen und 10 Minuten.</li>
+    <li>Ihr habt drei Herzen und 10 Minuten. Wacht der Drache auf, bekommt ihr neue Herzen und behaltet eure Siegel.</li>
+    <li>Hat sich das Bild verdreht? Schaut auf eure Füße, dort könnt ihr es neu ausrichten.</li>
   </ol>
-  <p class="mut">Version 6. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
+  <p class="mut">Version 7. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
 </section>
 <section id="raum" hidden aria-label="Der Stephansplatz bei Nacht">
   <canvas id="bild"></canvas>
@@ -117,6 +119,6 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <p>Vielleicht steht auf dem Platz auch eine Steintafel mit einer Frage über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Lasst sie euch vorlesen und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=6"></script>
+<script type="module" src="spiel.js?v=7"></script>
 </body>
 </html>

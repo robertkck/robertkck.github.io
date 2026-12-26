@@ -38,7 +38,6 @@ details>div{padding:4px 18px 18px;display:grid;gap:16px}
 fieldset{border:0;border-top:2px solid var(--linie);margin:0;padding:12px 0 0;display:grid;gap:12px;min-width:0}
 legend{font-weight:800;color:var(--gold);padding-right:10px}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#vorschau{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#vorschau img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
 ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
 #raum{position:fixed;inset:0;background:var(--nacht)}
 #bild{display:block;width:100%;height:100%;touch-action:none}
@@ -72,18 +71,15 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <button id="zeigs" disabled>Vorführung: So löst man die Rätsel</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
-  <details id="pers"><summary>Eure Helden und das Geschenk</summary><div>
-   <p class="mut">Alles hier bleibt nur auf diesem Gerät. Ihr steht dann als Figuren neben dem Lagerfeuer und feiert mit.</p>
-   <div id="helden" style="display:grid;gap:16px"></div>
+  <details id="pers"><summary>Namen, Geschenk und Familienrätsel</summary><div>
+   <p class="mut">Alles hier bleibt nur auf diesem Gerät.</p>
+   <label for="namen">Wie heißen die zwei?<input id="namen" type="text" maxlength="30" autocomplete="off" placeholder="Anna und Ben"></label>
    <label for="dname">Wie heißt der Drache?<input id="dname" type="text" maxlength="18" autocomplete="off" placeholder="Fridolin"></label>
    <h2>Was liegt in der Truhe?</h2>
    <label for="geschenk">Eigener Text (leer = Gutschein für die VR-Arena)<input id="geschenk" type="text" maxlength="110" autocomplete="off" placeholder="Schaut unter das Sofa!"></label>
    <h2>Familienrätsel</h2>
    <p>Ein viertes Rätsel, das nur die Älteren lösen können. Ohne Frage fällt es weg.</p>
    <div id="fragen" style="display:grid;gap:16px"></div>
-   <h2>Fotowand</h2>
-   <label for="fotos">Bis zu 6 Fotos<input id="fotos" type="file" accept="image/*" multiple></label>
-   <div id="vorschau"></div><button id="fotosweg" hidden>Fotos entfernen</button><p id="pinfo" role="status" class="mut"></p>
   </div></details>
   <ol>
     <li>Ein Handy steckt in der Brille. Ein zweites öffnet das Zauberbuch.</li>
@@ -117,6 +113,6 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <p>Vielleicht steht auf dem Platz auch eine Steintafel mit einer Frage über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Lasst sie euch vorlesen und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=4r"></script>
+<script type="module" src="spiel.js?v=6"></script>
 </body>
 </html>
