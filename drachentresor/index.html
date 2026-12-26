@@ -14,7 +14,7 @@
 <title>Drachentresor am Stephansplatz</title>
 <script>
 /* Holt eine neuere Fassung, falls das Handy noch eine alte gespeichert hat */
-const VERSION=13;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
+const VERSION=14;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.v>VERSION&&!location.search.includes('v='+d.v))location.replace('?v='+d.v+location.hash)}).catch(()=>{});
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Almendra:wght@700&display=swap">
 <style>
@@ -75,6 +75,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <button id="rein" disabled>Ohne Brille spielen</button>
   <button id="zeigs" disabled>Vorführung: So löst man die Rätsel</button>
   <a class="knopf" href="#buch">Zauberbuch öffnen</a>
+  <label for="runde">Rätsel (auf allen Handys gleich)<select id="runde"><option value="1" selected>Runde 1</option><option value="2">Runde 2</option><option value="3">Runde 3</option><option value="4">Runde 4</option><option value="5">Runde 5</option></select></label>
   <label class="hak" for="hilfe"><input id="hilfe" type="checkbox">Übungsmodus: Die richtigen Dinge leuchten grün</label>
   <label class="hak" for="tipps"><input id="tipps" type="checkbox">Tipps im Spiel anzeigen</label>
   <label class="hak" for="musik"><input id="musik" type="checkbox" checked>Musik und Hintergrundgeräusche</label>
@@ -102,7 +103,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
     <li>Ihr habt drei Herzen und 10 Minuten. Wacht der Drache auf, bekommt ihr neue Herzen und behaltet eure Siegel.</li>
     <li>Schaut auf eure Füße: Dort könnt ihr das Bild neu ausrichten und die Anzeige enger oder weiter stellen.</li>
   </ol>
-  <p class="mut">Version 13. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
+  <p class="mut">Version 14. Falls etwas hakt: <a href="reserve/">vorige Version</a>.</p>
   <p class="mut" id="fehlerinfo"></p>
 </section>
 <section id="raum" hidden aria-label="Der Stephansplatz bei Nacht">
@@ -129,6 +130,6 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:12px 7px
   <p>Vielleicht wacht auf dem Platz noch jemand auf und stellt Fragen über eure Familie. Dafür gibt es <b>keine Lösung in diesem Buch</b>. Hört gut zu und fragt die, die es wissen müssten.</p>
   <p><a href="#start">Zurück zum Anfang</a></p>
 </div></article>
-<script type="module" src="spiel.js?v=13"></script>
+<script type="module" src="spiel.js?v=14"></script>
 </body>
 </html>
